@@ -1,7 +1,7 @@
 
 
 
-#Code requires plotting functions at the end of this script file, run those first
+#Required plotting functions
 # heatmap FUN 
 SpatiotempPlot=function(spacetime, Xax=1:dim(spacetime)[2], Yax=1:dim(spacetime)[1], XaxN="X", YaxN="Y", figtitle="Title", 
 					Zlim=c(0, max(spacetime, na.rm=TRUE)), cont=NULL, cexAx=1, contPlot=spacetime, cexCont=1.5*cexAx, Conts=NULL, contSpan=1, palette=1){
@@ -307,7 +307,7 @@ legend("topright",text.col=8,c("Chesapeake pfiesteria, MD","DDT, USA","Chestnut 
 
 
 ############################# Environmental trends and parameterization
-etrends=import("/ErieEnvTrends.csv"); colnames(etrends)
+etrends=import("ErieEnvTrends.csv"); colnames(etrends)
 ########## FIGURE 4a
 Ar=etrends$maxBloom_km2; pctAr=c(30,NA,NA,30, 100*(1-Ar[-(1:4)]/2867)); X=etrends$Year; 
 gampred(cbind(X,pctAr),1,2,spanSignif=NA,ylim=c(20,100),cex=1.2,cex.axis=1.15,las=1,seFill=0.07); points(X,pctAr,pch=16,col=8);
